@@ -1,0 +1,554 @@
+/* =============================================
+   tz-buddy — Global Timezone Converter
+   Mobile-first, dark/light mode, bold gradients
+   ============================================= */
+
+/* ----- Reset & Base ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Light theme (default, overridden by [data-theme="dark"]) */
+  --bg-start: oklch(94% 0.02 260);
+  --bg-end: oklch(88% 0.04 280);
+  --surface: oklch(98% 0.005 260 / 0.6);
+  --surface-hover: oklch(96% 0.01 260 / 0.8);
+  --text: oklch(18% 0.01 260);
+  --text-muted: oklch(45% 0.02 260);
+  --accent: oklch(55% 0.22 280);
+  --accent-glow: oklch(55% 0.22 280 / 0.3);
+  --border: oklch(70% 0.03 260 / 0.3);
+  --day-bg: oklch(95% 0.03 90 / 0.5);
+  --night-bg: oklch(30% 0.04 260 / 0.4);
+  --overlap-bg: oklch(55% 0.22 280 / 0.25);
+  --shadow: 0 2px 8px oklch(0% 0 0 / 0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  --bg-start: oklch(12% 0.04 260);
+  --bg-end: oklch(8% 0.06 280);
+  --surface: oklch(20% 0.03 260 / 0.7);
+  --surface-hover: oklch(25% 0.03 260 / 0.8);
+  --text: oklch(90% 0.01 260);
+  --text-muted: oklch(60% 0.02 260);
+  --accent: oklch(65% 0.25 280);
+  --accent-glow: oklch(65% 0.25 280 / 0.35);
+  --border: oklch(40% 0.02 260 / 0.3);
+  --day-bg: oklch(35% 0.04 90 / 0.35);
+  --night-bg: oklch(15% 0.04 260 / 0.6);
+  --overlap-bg: oklch(65% 0.25 280 / 0.2);
+  --shadow: 0 2px 8px oklch(0% 0 0 / 0.3);
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  color: var(--text);
+  min-height: 100dvh;
+  line-height: 1.5;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* ----- Utility ----- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----- App Shell ----- */
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 4vw, 32px);
+  min-height: 100dvh;
+}
+
+/* ----- Header ----- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent), oklch(70% 0.2 300));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.2s, transform 0.15s;
+  color: var(--text);
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  transform: scale(1.05);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+[data-theme="dark"] .icon-sun,
+[data-theme="light"] .icon-moon {
+  display: none;
+}
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun {
+  display: inline;
+}
+
+/* ----- Search / Add ----- */
+.adder-section {
+  display: flex;
+  justify-content: center;
+}
+
+.search-wrap {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 1rem;
+  line-height: 1.4;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-height: 44px;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: oklch(98% 0 0);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ----- Clocks Grid ----- */
+.clocks-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.clocks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 2vw, 20px);
+}
+
+@media (min-width: 480px) {
+  .clocks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .clocks-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .clocks-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ----- City Card ----- */
+.city-card {
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(12px, 2vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.city-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px oklch(0% 0 0 / 0.1);
+}
+
+.city-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.city-flag {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1;
+}
+
+.city-name {
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.city-tz {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.city-remove {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.city-remove:hover {
+  background: oklch(60% 0.2 20 / 0.15);
+  color: oklch(55% 0.2 20);
+}
+
+/* ----- Analog Clock ----- */
+.analog-clock-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.analog-clock {
+  width: clamp(80px, 16vw, 120px);
+  height: clamp(80px, 16vw, 120px);
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  position: relative;
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--border), inset 0 0 8px oklch(0% 0 0 / 0.05);
+}
+
+.analog-clock .tick {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  background: var(--border);
+  top: 4px;
+  left: 50%;
+  margin-left: -1px;
+  transform-origin: 50% calc(clamp(40px, 8vw, 60px) - 4px);
+  border-radius: 1px;
+}
+
+.analog-clock .tick-main {
+  width: 3px;
+  height: 12px;
+  margin-left: -1.5px;
+  background: var(--text-muted);
+  transform-origin: 50% calc(clamp(40px, 8vw, 60px) - 6px);
+}
+
+.analog-clock .center-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.analog-clock .hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+  transition: transform 0.5s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+}
+
+.analog-clock .hand-hour {
+  width: 4px;
+  height: 26%;
+  margin-left: -2px;
+  background: var(--text);
+  z-index: 3;
+}
+
+.analog-clock .hand-minute {
+  width: 3px;
+  height: 34%;
+  margin-left: -1.5px;
+  background: var(--text);
+  z-index: 2;
+}
+
+.analog-clock .hand-second {
+  width: 1.5px;
+  height: 38%;
+  margin-left: -0.75px;
+  background: var(--accent);
+  z-index: 1;
+}
+
+/* ----- Digital time ----- */
+.city-digital {
+  text-align: center;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.city-date {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.city-offset {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.dst-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  background: var(--accent-glow);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+/* ----- Overlap Section ----- */
+.overlap-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overlap-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overlap-row {
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.overlap-row .city-label {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overlap-track {
+  position: relative;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--night-bg);
+  overflow: hidden;
+}
+
+.overlap-day {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--day-bg);
+  border-radius: 99px;
+}
+
+.overlap-current {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: calc(100% + 4px);
+  background: var(--accent);
+  border-radius: 1px;
+  z-index: 2;
+}
+
+.overlap-highlight {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--overlap-bg);
+  border-radius: 99px;
+  z-index: 1;
+}
+
+.overlap-section .best-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 4px;
+  text-align: center;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state .empty-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ----- Share ----- */
+.share-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary {
+  padding: 10px 24px;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--accent);
+  color: oklch(98% 0 0);
+}
+
+.share-feedback {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-height: 1.3em;
+}
+
+/* ----- Footer ----- */
+.app-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.app-footer code {
+  font-size: 0.7rem;
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ----- Empty message ----- */
+.clocks-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--text-muted);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+}

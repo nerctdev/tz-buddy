@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Global Timezone Converter &amp; Meeting Planner — see city clocks side-by-side, find the best time to meet." />
+  <meta name="color-scheme" content="dark light" />
+  <title>tz-buddy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕐</text></svg>" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1 class="app-title">tz-buddy</h1>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark/light mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- City adder -->
+      <section class="adder-section" aria-label="Add a city">
+        <div class="search-wrap">
+          <label for="citySearch" class="sr-only">Search or enter a timezone</label>
+          <input
+            id="citySearch"
+            type="text"
+            class="search-input"
+            placeholder="Search city or timezone…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <datalist id="tzOptions"></datalist>
+          <button id="addCityBtn" class="btn-primary">+ Add</button>
+        </div>
+      </section>
+
+      <!-- City clocks -->
+      <section id="clocksSection" class="clocks-section" aria-label="City clocks">
+        <div id="clocksContainer" class="clocks-grid"></div>
+      </section>
+
+      <!-- Overlap / best time -->
+      <section id="overlapSection" class="overlap-section" aria-label="Best time to meet">
+        <h2 class="section-title">Best time to meet</h2>
+        <div id="overlapBars" class="overlap-bars"></div>
+      </section>
+
+      <!-- Share link -->
+      <section class="share-section" aria-label="Share meeting link">
+        <button id="shareBtn" class="btn-secondary">🔗 Copy meeting link</button>
+        <p id="shareFeedback" class="share-feedback" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>All timezone data from <code>Intl</code> — 100% client-side.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
